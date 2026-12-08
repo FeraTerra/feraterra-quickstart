@@ -1,0 +1,27 @@
+name: Fera Terra L3 Execution Gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  l3-execution-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Fera Terra C++23 Shadow-CLOB
+        run: |
+          pip install -U feraterra
+          feraterra doctor
+      - name: Run 120-step L3 FIFO smoke benchmark (free)
+        run: |
+          python examples/01_l3_vs_naive_benchmark.py
+      # Optional Pro / 7-Day Pass ($9) headless PR regression gate:
+      # - name: Enforce L3 FIFO PnL & cancel-snipe thresholds
+      #   env:
+      #     FERATERRA_LICENSE_KEY: ${{ secrets.FERATERRA_LICENSE_KEY }}
+      #   run: |
+      #     feraterra ci-gate --pack flash_crash_5sigma --cancel-latency-ms 120 --min-fifo-pnl -100 --max-cancel-snipes 5

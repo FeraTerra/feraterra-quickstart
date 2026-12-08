@@ -40,11 +40,12 @@ def main() -> int:
     subprocess.run(cmd, check=True)
 
     report = json.loads(json_path.read_text(encoding="utf-8"))
-    real_pnl = report.get("real_fifo_pnl_usd", report.get("real_pnl_usd", 0.0))
-    naive_pnl = report.get("naive_paper_pnl_usd", report.get("naive_pnl_usd", 0.0))
+    real_pnl = report["real_fifo_net_pnl_usd"]
+    naive_pnl = report["naive_paper_net_pnl_usd"]
+    gap_usd = report["backtest_illusion_gap_usd"]
     print(f"\nSaved JSON report : {json_path}")
     print(f"Saved HTML5 report: {html_path}")
-    print(f"Real C++23 L3 PnL : ${real_pnl:,.2f} | Naive Paper PnL: ${naive_pnl:,.2f}")
+    print(f"Real C++23 L3 PnL : ${real_pnl:,.2f} | Naive Paper PnL: ${naive_pnl:,.2f} | Illusion Gap: ${gap_usd:,.2f}")
     return 0
 
 

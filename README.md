@@ -1,6 +1,6 @@
-# Fera Terra Quickstart — Polymarket & Hyperliquid L3 Execution Simulator (`v1.3.0`)
+# Fera Terra Quickstart: Polymarket & Hyperliquid L3 Execution Simulator (`v1.3.0`)
 
-Runnable 60-second starter recipes for **[Fera Terra](https://feraterra.app)** (`pip install feraterra`) — a local C++23 Price-Time FIFO Shadow-CLOB, `0x` wallet execution auditor, whale copy-trade simulator, and `127.0.0.1:8085` wire proxy for **Polymarket** (`py-clob-client`) and **Hyperliquid** (`hyperliquid-python-sdk`).
+Runnable 60-second starter recipes for **[Fera Terra](https://feraterra.app)** (`pip install feraterra`), a local C++23 Price-Time FIFO Shadow-CLOB, `0x` wallet execution auditor, whale copy-trade simulator, and `127.0.0.1:8085` wire proxy for **Polymarket** (`py-clob-client`) and **Hyperliquid** (`hyperliquid-python-sdk`).
 
 - **Operational Manual & Full 21-Command CLI Reference:** https://feraterra.app/docs
 - **Live Browser `0x` Wallet Auditor & Whale Copy-Trade Simulator:** https://feraterra.app/audit
@@ -67,7 +67,7 @@ Start `feraterra up` in Terminal 1 (`:8085` REST Shadow-CLOB, `:8086` WebSocket 
 feraterra up --venue hyperliquid --symbols BTC --order-latency-ms 25 --cancel-latency-ms 120
 ```
 
-Then point your existing SDK at `http://127.0.0.1:8085` in Terminal 2 — zero strategy rewrite required:
+Then point your existing SDK at `http://127.0.0.1:8085` in Terminal 2 (zero strategy rewrite required):
 
 ```python
 # Hyperliquid (hyperliquid-python-sdk)
